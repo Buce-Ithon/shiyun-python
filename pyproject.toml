@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shiyun"
-version = "0.3.0"
+version = "0.3.1"
 description = "诗云 — 终端里的中文诗歌学习工具"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "textual>=0.86",
+    "pypinyin>=0.53",
 ]
 
 [project.optional-dependencies]

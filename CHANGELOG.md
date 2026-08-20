@@ -5,6 +5,16 @@
 
 ## [未发布]
 
+## [0.3.1] - 2026-08-20
+
+### 修复
+- **依赖缺失导致新用户无法构建**：`pypinyin` 未声明，已加入 `requirements.txt` 与 `pyproject.toml`（此前只装了 textual，应用在导入时即崩溃）
+- **语料获取无指引**：`chinese-poetry` 不在仓库内（gitignore），`build` 缺语料时曾静默建空库；现 CLI 明确报错并提示 `git clone` 方式（`build` 与启动均校验）
+- `--corpus` 现在可写在子命令之后（`python -m shiyun build --corpus PATH`）
+
+### 文档
+- README 重写「快速开始」：补充获取语料、构建、启动的完整四步；修正未实现的 `?` 帮助键；说明 Windows 建议使用 Windows Terminal；标注 `--limit` 会重建精简库
+
 ## [0.3.0] - 2026-08-20
 
 ### 新增

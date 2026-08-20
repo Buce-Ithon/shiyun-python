@@ -29,11 +29,28 @@ def _ensure_db(corpus: Path) -> None:
     print(f"完成，共 {sum(stats.values())} 条。")
 
 
+_CORPUS_HINT = """语料库 chinese-poetry 不在仓库内，请先获取（约 465MB）：
+    git clone https://github.com/chinese-poetry/chinese-poetry
+  然后放在当前目录，或用 --corpus PATH 指定其位置。"""
+
+
+def _check_corpus(corpus: Path) -> bool:
+    """语料目录不存在时给出指引。"""
+    if corpus.is_dir():
+        return True
+    print(f"错误：找不到语料目录 {corpus}")
+    print(_CORPUS_HINT)
+    return False
+
+
 def cmd_build(args: argparse.Namespace) -> int:
     from shiyun.ingest.build import build
 
+    corpus = config.corpus_dir(args.corpus)
+    if not _check_corpus(corpus):
+        return 1
     stats = build(
-        config.corpus_dir(args.corpus),
+        corpus,
         include_yuding=args.include_yuding,
         limit_per_collection=args.limit,
     )
@@ -45,8 +62,7 @@ def cmd_build(args: argparse.Namespace) -> int:
 
 def cmd_tui(args: argparse.Namespace) -> int:
     corpus = config.corpus_dir(args.corpus)
-    if not corpus.is_dir():
-        print(f"错误：找不到语料目录 {corpus}（可用 --corpus 指定）")
+    if not _check_corpus(corpus):
         return 1
     _ensure_db(corpus)
 
@@ -72,6 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command")
 
     p_build = sub.add_parser("build", help="重建语料数据库")
+    p_build.add_argument("--corpus", default=argparse.SUPPRESS, help="chinese-poetry 语料目录（默认 ./chinese-poetry）")
     p_build.add_argument("--include-yuding", action="store_true", help="一并导入御定全唐詩")
     p_build.add_argument("--limit", type=int, default=None, help="每数据集仅导入前 N 条（调试用）")
 
