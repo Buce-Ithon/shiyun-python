@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shiyun"
+version = "0.3.0"
+description = "诗云 — 终端里的中文诗歌学习工具"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "textual>=0.86",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
+
+[project.scripts]
+shiyun = "shiyun.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shiyun*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore:codecs.open\\(\\) is deprecated:DeprecationWarning",
+]

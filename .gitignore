@@ -1,0 +1,20 @@
+# ---- 构建产物与本地数据 ----
+.shiyun/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# ---- 语料：chinese-poetry 是独立 git 仓库，体积大，不纳入本仓库 ----
+chinese-poetry/
+
+# ---- 工具/环境 ----
+.claude/
+.venv/
+venv/
+.idea/
+.vscode/
+*.swp
+*.swo
