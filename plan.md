@@ -7,7 +7,7 @@
 
 ## 一、项目背景与目标
 
-做一个终端里的诗歌学习工具，语料来自开源数据集 `chinese-poetry`（`D:\Projects\shiyun\chinese-poetry`，约 190MB 原始 JSON、40 万+ 条记录）。核心价值在**学习功能**的迭代（背诵、复习、笔记、每日一诗），而非性能，因此选 Python + Textual。
+做一个终端里的诗歌学习工具，语料来自开源数据集 `chinese-poetry`（`D:\Projects\shiyun-python\chinese-poetry`，约 190MB 原始 JSON、40 万+ 条记录）。核心价值在**学习功能**的迭代（背诵、复习、笔记、每日一诗），而非性能，因此选 Python + Textual。
 
 V1 功能范围（已与用户确认）：
 1. **浏览 + 搜索** — 按诗集/作者/词牌浏览；标题、作者、全文搜索
@@ -55,7 +55,7 @@ V1 功能范围（已与用户确认）：
 - 每日一诗 / 随机 / SM-2 做成纯函数，可单测
 
 ```
-D:\Projects\shiyun\
+D:\Projects\shiyun-python\
 ├── shiyun/
 │   ├── __init__.py
 │   ├── __main__.py            # python -m shiyun
