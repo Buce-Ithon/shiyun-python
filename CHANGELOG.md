@@ -14,6 +14,8 @@
 
 ### 文档
 - README 重写「快速开始」：补充获取语料、构建、启动的完整四步；修正未实现的 `?` 帮助键；说明 Windows 建议使用 Windows Terminal；标注 `--limit` 会重建精简库
+- README 升级为作品集展示版：徽章、功能表、技术栈、TUI 截图；新增 `scripts/make_screenshot.py`（Textual 无头渲染 SVG 截图，可复现）与 `docs/screenshot.svg`
+- 准备 GitHub Release：wheel 已验证可构建、可安装（`dist/shiyun-0.3.1-py3-none-any.whl`）
 
 ## [0.3.0] - 2026-08-20
 
